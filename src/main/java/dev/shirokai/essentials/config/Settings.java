@@ -143,7 +143,7 @@ public final class Settings {
         // Retired in 0.2.2. Ignore old flags/aliases without rewriting users' files.
         // economy.json is deliberately never read: teleport and kit claims are free.
         s.modules.modules.remove("economy");
-        for (String command : List.of("balance", "bal", "money", "pay", "baltop", "eco")) {
+        for (String command : List.of("balance", "bal", "money", "pay", "baltop", "eco", "areaxp")) {
             s.commands.commands.remove(command);
             s.conflicts.commands.remove(command);
             s.permissions.defaults.keySet().removeIf(key -> key.equals(command) || key.startsWith(command + "."));

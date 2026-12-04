@@ -28,7 +28,18 @@ class SettingsTest {
     @Test void ignoresLegacyPaidAccessConfiguration() throws Exception {
         Path legacy = dir.resolve("paid-access.json");
         Files.writeString(legacy, "");
-        assertFalse(Settings.load(dir).command("areaxp"));
+        var before = Settings.load(dir);
+        before.commands.commands.put("areaxp", new Settings.Command());
+        before.permissions.defaults.put("areaxp.admin", true);
+        JsonFiles.write(dir.resolve("commands.json"), before.commands);
+        JsonFiles.write(dir.resolve("permissions.json"), before.permissions);
+        String commands = Files.readString(dir.resolve("commands.json"));
+
+        var after = Settings.load(dir);
+        assertFalse(after.command("areaxp"));
+        assertTrue(after.command("home"));
+        assertFalse(after.permissions.defaults.containsKey("areaxp.admin"));
+        assertEquals(commands, Files.readString(dir.resolve("commands.json")));
         assertEquals("", Files.readString(legacy));
     }
     @Test void rejectsUnsupportedSchemaAndDoesNotOverwrite() throws Exception {
