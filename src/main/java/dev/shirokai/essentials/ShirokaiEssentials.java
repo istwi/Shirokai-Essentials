@@ -24,7 +24,8 @@ import java.nio.file.Path;
 import java.util.*;
 
 public final class ShirokaiEssentials implements DedicatedServerModInitializer {
-    public static final String VERSION = "0.3.2-guard.1";
+    public final dev.shirokai.essentials.integrations.BreedingLock breedingLock = new dev.shirokai.essentials.integrations.BreedingLock();
+    public static final String VERSION = "0.3.2-guard.2";
     public static final Logger LOGGER = LoggerFactory.getLogger("shirokai_essentials");
     private static ShirokaiEssentials INSTANCE;
     public static ShirokaiEssentials instance() { return INSTANCE; }
@@ -75,7 +76,7 @@ public final class ShirokaiEssentials implements DedicatedServerModInitializer {
             try { conflicts.report(configDir.resolve("conflicts-report.json")); } catch (IOException e) { LOGGER.error("Falha no relatório de conflitos", e); }
             LOGGER.info("Shirokai Essentials iniciado. Módulos: {}. Integrações: {}", activeModules(), integrations());
         });
-        ServerLifecycleEvents.SERVER_STOPPED.register(server -> { dev.shirokai.essentials.api.EssentialsBridge.clear(); teleports.clear(); chat.clear(); utilities.clear(); data = null; currentServer=null; INSTANCE=null; });
+        ServerLifecycleEvents.SERVER_STOPPED.register(server -> { dev.shirokai.essentials.api.EssentialsBridge.clear(); teleports.clear(); chat.clear(); utilities.clear(); breedingLock.clear(); data = null; currentServer=null; INSTANCE=null; });
         ServerPlayConnectionEvents.JOIN.register((handler,sender,server)->{
             var p=handler.player;
             try {
@@ -86,6 +87,7 @@ public final class ShirokaiEssentials implements DedicatedServerModInitializer {
             } catch(IOException e) { LOGGER.error("Falha ao carregar jogador; login interrompido",e);p.networkHandler.disconnect(messages.text("storage_error")); }
         });
         ServerPlayConnectionEvents.DISCONNECT.register((handler,server)->{
+            breedingLock.disconnect(handler.player.getUuid());
             var p=handler.player;teleports.disconnect(p.getUuid());chat.disconnect(p.getUuid());utilities.disconnect(p.getUuid());kits.disconnect(p.getUuid());
             if(data!=null){try{if(data.profile(p.getUuidAsString()).isPresent())data.seen(p.getUuid(),p.getName().getString(),System.currentTimeMillis());}catch(IOException e){LOGGER.error("Falha ao atualizar último acesso",e);}data.evict(p.getUuid());}
         });

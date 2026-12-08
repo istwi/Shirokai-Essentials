@@ -24,7 +24,7 @@ public final class MoreMessages {
         m.put("broadcast", "[Aviso] {message}"); m.put("emote", "* {player} {message}");
         m.put("public_chat", "{prefix}{player}: {message}");
         m.put("join", "{player} entrou no servidor."); m.put("quit", "{player} saiu do servidor.");
-        m.put("first_join", "Bem-vindo ao Shirokai, {player}!"); m.put("death", "{message}");
+        m.put("first_join", "Bem-vindo ao Zorykai, {player}!"); m.put("death", "{message}");
         m.put("text", "{message}"); m.put("utility", "{feature} atualizado para {player}.");
         m.put("ping", "Latência: {ping}ms."); m.put("memory", "Memória usada: {used} MiB / máximo: {max} MiB. Jogadores: {count}.");
         m.put("protected", "A hierarquia protege este jogador."); m.put("muted", "Você está silenciado: {reason}.");

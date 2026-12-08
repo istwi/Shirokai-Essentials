@@ -21,6 +21,7 @@ public final class Settings {
         for (String name : List.of("kick", "ban", "tempban", "unban", "mute", "tempmute", "unmute", "warn", "warnings", "clearwarnings", "setjail", "deljail", "jail", "unjail", "freeze")) map.put(name, "moderation");
         for (String name : List.of("kit", "kits", "createkit", "delkit", "showkit", "resetkit", "kitrecover")) map.put(name, "kits");
         map.put("ecimport", "core");
+        map.put("castrar", "core");
         map.put("shirokaiessentials", "core");
         COMMAND_MODULE = Collections.unmodifiableMap(map);
     }
@@ -63,6 +64,7 @@ public final class Settings {
         public Map<String, Boolean> defaults = new LinkedHashMap<>();
         public Permissions() {
             for (String s : List.of("home", "homes", "sethome", "delhome", "renamehome", "warp", "warps", "spawn", "tpa", "tpahere", "tpaccept", "tpdeny", "tpacancel", "tpatoggle", "back", "msg", "tell", "whisper", "r", "reply", "ignore", "unignore", "mail", "msgtoggle", "afk", "help", "rules", "motd", "info", "list", "realname", "seen", "ping", "kit", "kits", "showkit")) defaults.put(s, true);
+            defaults.put("castrar", true);
         }
     }
     public static class Teleport {
@@ -81,12 +83,13 @@ public final class Settings {
     public static class Disabled { public int schemaVersion = 1; public boolean enabled = false; public String status = "Não implementado nesta versão; não ativar."; }
     public static class Messages {
         public int schemaVersion = 1;
-        public String prefix = "✦ SHIROKAI ";
+        public static final String DEFAULT_PREFIX = "✦ ZORYKAI ";
+        public String prefix = DEFAULT_PREFIX;
         public Map<String, String> messages = new LinkedHashMap<>();
         public Messages() {
             messages.putAll(MoreMessages.defaults());
             messages.put("status", "Versão {version} | módulos: {modules} | integrações: {integrations}");
-            messages.put("version", "Shirokai Essentials {version} / Minecraft 1.21.1");
+            messages.put("version", "Zorykai Essentials {version} / Minecraft 1.21.1");
             messages.put("conflicts", "Conflitos: {conflicts}");
             messages.put("ok", "Concluído."); messages.put("saved", "Destino {name} salvo.");
             messages.put("deleted", "Destino {name} removido."); messages.put("missing", "Destino não encontrado.");
@@ -110,6 +113,13 @@ public final class Settings {
             messages.put("reload", "Configurações dinâmicas recarregadas. Alterações em módulos, funcionalidades, comandos, aliases e políticas de conflito exigem reinício.");
             messages.put("reload_error", "Configuração inválida. A configuração anterior foi mantida; consulte o log.");
             messages.put("report", "Relatório salvo em {path}.");
+            messages.put("sterility_unavailable", "Castração indisponível. Verifique a integração com o Daycare.");
+            messages.put("sterility_empty_slot", "Não há Pokémon no slot {slot} da sua equipe.");
+            messages.put("sterility_already", "Este Pokémon já foi castrado.");
+            messages.put("sterility_selection_changed", "Confirmação expirada ou Pokémon alterado. Use /castrar {slot} novamente.");
+            messages.put("sterility_confirm", "Castrar {pokemon} (slot {slot}) bloqueia a reprodução permanentemente. Digite /castrar {slot} confirmar em até 30 segundos.");
+            messages.put("sterility_done", "{pokemon} foi castrado e não pode mais reproduzir.");
+
         }
     }
     public General general; public Modules modules; public Commands commands; public Conflicts conflicts;
@@ -142,11 +152,11 @@ public final class Settings {
         }
         // Additive schema-1 upgrade: retain every explicit flag and add descriptions for new settings.
         Set<String> newModules=Set.of("chat","utilities","administration","moderation","kits");
-        new Commands().commands.forEach((k,v)->{if(newModules.contains(COMMAND_MODULE.get(k))||k.equals("ecimport"))s.commands.commands.putIfAbsent(k,v);});
+        new Commands().commands.forEach((k,v)->{if(newModules.contains(COMMAND_MODULE.get(k))||k.equals("ecimport")||k.equals("castrar"))s.commands.commands.putIfAbsent(k,v);});
         Set<String> newFeatures=Set.of("private_messages","mail","socialspy","nicknames","afk_manual","fly","god_mode","kit_cooldowns","moderation_chat","moderation_freeze","moderation_jail","moderation_warnings","first_join_messages");
         new Modules().features.forEach((k,v)->{if(newFeatures.contains(k))s.modules.features.putIfAbsent(k,v);});
         new Modules().modules.forEach((k,v)->{if(newModules.contains(k))s.modules.modules.putIfAbsent(k,v);});
-        new Permissions().defaults.forEach((k,v)->{if(newModules.contains(COMMAND_MODULE.get(k)))s.permissions.defaults.putIfAbsent(k,v);});
+        new Permissions().defaults.forEach((k,v)->{if(newModules.contains(COMMAND_MODULE.get(k))||k.equals("castrar"))s.permissions.defaults.putIfAbsent(k,v);});
         try { s.validate(); } catch (RuntimeException e) { throw new IOException("Configuração inválida: " + e.getMessage(), e); }
         return s;
     }

@@ -1,0 +1,1 @@
+1e299121b836ada1336ba87073de56c6c2d64a87f19d02250f2f0d9488c4d5e6  shirokai-essentials-0.3.2-guard.2.jar

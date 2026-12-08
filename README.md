@@ -7,7 +7,7 @@ O projeto segue [a especificação fornecida](docs/ESPECIFICACAO.txt), com as li
 ## Instalar e atualizar
 
 1. Faça backup do mundo e das configurações.
-2. Substitua o JAR antigo pelo `shirokai-essentials-0.3.0.jar` em `mods/`. Não mantenha duas versões do mesmo mod.
+2. Substitua o JAR antigo pelo `shirokai-essentials-0.3.2-guard.2.jar` em `mods/`. Não mantenha duas versões do mesmo mod.
 3. Use Fabric API para Minecraft 1.21.1 e Java 21. **Com Cobblemon 1.8.3, Fabric Loader deve ser 0.17.2 ou superior.** O mod também foi testado sem Cobblemon no Loader 0.16.14.
 4. Reinicie o servidor. Clientes não precisam instalar **Shirokai Essentials**; continuam precisando dos mods cliente exigidos pelo restante do servidor, como Cobblemon.
 5. Ative os módulos novos que desejar em `modules.json`. Eles vêm **desligados por padrão** para preservar o comportamento da instalação anterior.
@@ -26,7 +26,7 @@ Requer **JDK 21 completo**, incluindo `javac`, e acesso aos repositórios Gradle
 
 No Windows: `gradlew.bat build`. O wrapper fixa Gradle 8.12.1 e verifica a distribuição por SHA-256.
 
-Artefato instalável: `build/libs/shirokai-essentials-0.3.0.jar`. O arquivo `-sources.jar` contém fontes. Adventure/MiniMessage são incluídos no JAR; LuckPerms é uma integração opcional e não é redistribuído. O Essentials não depende do Impactor. Nenhuma tarefa de build publica release ou faz deploy.
+Artefato instalável: `build/libs/shirokai-essentials-0.3.2-guard.2.jar`. O arquivo `-sources.jar` contém fontes. Adventure/MiniMessage são incluídos no JAR; LuckPerms é uma integração opcional e não é redistribuído. O Essentials não depende do Impactor. Nenhuma tarefa de build publica release ou faz deploy.
 
 Integração opcional com **Shirokai-tab/Core 0.18.0-dev**: apelidos, AFK, proteção de chat e placeholders de homes/kits. Veja [instalação e opções](docs/INTEGRACAO-SHIROKAI-TAB.md).
 
@@ -90,6 +90,14 @@ A política padrão preserva raízes existentes. Isso inclui `/tp`, `/msg`, `/he
 Os comentários acima são explicativos; remova comentários ao editar JSON. `FAIL_MODULE` desliga o módulo inteiro. Colisões posteriores ao registro são diagnosticadas, sem remover nós de terceiros. Relatório: `config/shirokai-essentials/conflicts-report.json`.
 
 Mensagens e títulos ficam em `messages.json`, com templates MiniMessage. Placeholders com conteúdo de jogadores são inseridos como texto não interpretado. A formatação pública é preservada por padrão; só é substituída com `chat.formatPublicChat=true`. Metadados de prefixo LuckPerms são tratados como texto e não concedem permissões. `chat.timeZone` usa `America/Sao_Paulo` por padrão.
+
+O prefixo padrão das mensagens do Essentials é **✦ ZORYKAI**, em branco, com o nome em negrito. Os prefixos padrão antigos são atualizados na exibição, e o campo `prefix` em `messages.json` continua aceitando um texto personalizado ou vazio.
+
+### Bloquear reprodução de um Pokémon
+
+Com Cobblemon e Shirokai Daycare instalados, use `/castrar <slot>` com um número de 1 a 6 da sua equipe. Revise o Pokémon indicado e execute `/castrar <slot> confirmar` em até 30 segundos. A confirmação exige o mesmo Pokémon no mesmo slot. O Daycare recusa a reprodução de Pokémon marcados. A marca é armazenada no próprio Pokémon e não há comando de reversão.
+
+O comando usa a permissão `shirokai.essentials.castrar` e pode ser desativado em `commands.json`. A proteção de reprodução é aplicada no Shirokai Daycare.
 
 ## Dados e limites
 

@@ -71,7 +71,7 @@ public final class EssentialImporter {
         Path directory;
         try{
             Path world=source.getServer().getSavePath(WorldSavePath.ROOT).toRealPath();directory=world.resolve(relative).normalize().toRealPath();
-            if(!directory.startsWith(world)||directory.startsWith(app.data().root().toRealPath()))throw new IOException("Use uma cópia dentro da pasta do mundo, fora dos dados Shirokai");
+            if(!directory.startsWith(world)||directory.startsWith(app.data().root().toRealPath()))throw new IOException("Use uma cópia dentro da pasta do mundo, fora dos dados Zorykai");
         }catch(IOException|InvalidPathException e){busy.set(false);return app.messages.error(source,"import_blocked","reason",e.getMessage());}
         final Path base=directory;
         CompletableFuture.supplyAsync(()->{try{return inspect(base);}catch(IOException e){throw new java.util.concurrent.CompletionException(e);}}).whenComplete((plan,error)->source.getServer().execute(()->{

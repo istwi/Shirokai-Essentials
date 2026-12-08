@@ -36,6 +36,7 @@ public final class Commands {
         };
     }
     boolean allowed(ServerCommandSource s, String name) {
+        if (name.equals("castrar") && !s.isExecutedByPlayer()) return false;
         if (!app.settings().command(name) || app.conflicts.moduleFailed(Settings.COMMAND_MODULE.get(name))) return false;
         if (Set.of("tpa", "tpahere", "tpaccept", "tpdeny", "tpacancel", "tpatoggle").contains(name) && !app.teleports.requestsEnabled()) return false;
         if (name.equals("tpall") && !app.permissions.has(s, "tpall.others")) return false;
@@ -57,6 +58,9 @@ public final class Commands {
     private LiteralArgumentBuilder<ServerCommandSource> build(String cmd, String root) {
         var b = literal(root);
         return switch (cmd) {
+            case "castrar" -> b.then(argument("slot", IntegerArgumentType.integer(1, 6))
+                .executes(action(cmd, c -> app.breedingLock.command(c.getSource(), m, IntegerArgumentType.getInteger(c, "slot"), false)))
+                .then(literal("confirmar").executes(action(cmd, c -> app.breedingLock.command(c.getSource(), m, IntegerArgumentType.getInteger(c, "slot"), true)))));
             case "home" -> b.executes(action(cmd, c -> home(c, app.settings().homes.defaultHome)))
                 .then(argument("name", StringArgumentType.word()).suggests((c,s) -> { try { app.data().player(c.getSource().getPlayerOrThrow().getUuid()).homes.keySet().forEach(s::suggest); } catch (IOException e) { ShirokaiEssentials.LOGGER.error("Falha ao sugerir homes", e); } return s.buildFuture(); }).executes(action(cmd, c -> home(c, name(c)))));
             case "homes" -> b.executes(action(cmd, c -> m.send(c.getSource(), "list", "names", String.join(", ", app.data().player(c.getSource().getPlayerOrThrow().getUuid()).homes.keySet()))));
