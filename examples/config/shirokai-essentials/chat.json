@@ -7,13 +7,13 @@
   "formatPublicChat": false,
   "timeZone": "America/Sao_Paulo",
   "motd": [
-    "Bem-vindo ao Shirokai, {player}!"
+    "Bem-vindo ao Zorykai, {player}!"
   ],
   "rules": [
     "Respeite os jogadores e a equipe."
   ],
   "info": [
-    "Servidor Shirokai — divirta-se!"
+    "Servidor Zorykai — divirta-se!"
   ],
   "help": [
     "Use /homes, /warps e /spawn para consultar destinos."

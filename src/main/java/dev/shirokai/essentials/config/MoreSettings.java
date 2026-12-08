@@ -8,9 +8,9 @@ public final class MoreSettings {
         public int schemaVersion = 1, maxMessageLength = 256, mailboxLimit = 100, mailCooldownSeconds = 10, afkSeconds = 300;
         public boolean formatPublicChat = false;
         public String timeZone = "America/Sao_Paulo";
-        public List<String> motd = new ArrayList<>(List.of("Bem-vindo ao Shirokai, {player}!"));
+        public List<String> motd = new ArrayList<>(List.of("Bem-vindo ao Zorykai, {player}!"));
         public List<String> rules = new ArrayList<>(List.of("Respeite os jogadores e a equipe."));
-        public List<String> info = new ArrayList<>(List.of("Servidor Shirokai — divirta-se!"));
+        public List<String> info = new ArrayList<>(List.of("Servidor Zorykai — divirta-se!"));
         public List<String> help = new ArrayList<>(List.of("Use /homes, /warps e /spawn para consultar destinos."));
     }
     public static class Utilities {

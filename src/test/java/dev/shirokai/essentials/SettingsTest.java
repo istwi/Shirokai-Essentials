@@ -42,6 +42,22 @@ class SettingsTest {
         assertEquals(commands, Files.readString(dir.resolve("commands.json")));
         assertEquals("", Files.readString(legacy));
     }
+    @Test void loadsExistingUtilityCommandsAndAddsCastrarWithoutRewritingFiles() throws Exception {
+        var settings = Settings.load(dir);
+        settings.modules.modules.put("utilities", true);
+        settings.commands.commands.remove("castrar");
+        settings.commands.commands.get("grindstone").aliases.add("meurebolo");
+        Path file = dir.resolve("commands.json");
+        JsonFiles.write(file, settings.commands);
+        JsonFiles.write(dir.resolve("modules.json"), settings.modules);
+        String original = Files.readString(file);
+
+        var updated = Settings.load(dir);
+        assertTrue(updated.command("grindstone"));
+        assertTrue(updated.commands.commands.get("grindstone").aliases.contains("meurebolo"));
+        assertTrue(updated.command("castrar"));
+        assertEquals(original, Files.readString(file));
+    }
     @Test void rejectsUnsupportedSchemaAndDoesNotOverwrite() throws Exception {
         Settings.load(dir); Path file = dir.resolve("teleport.json");
         Files.writeString(file, "{\"schemaVersion\":99}");

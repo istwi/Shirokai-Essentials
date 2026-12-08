@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "id": "shirokai_essentials",
   "version": "${version}",
-  "name": "Shirokai Essentials",
-  "description": "Serviços essenciais modulares para servidores Shirokai.",
+  "name": "Zorykai Essentials",
+  "description": "Serviços essenciais modulares para servidores Zorykai.",
   "environment": "server",
   "entrypoints": {
     "server": [

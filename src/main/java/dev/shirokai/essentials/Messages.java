@@ -30,10 +30,24 @@ public final class Messages {
             try{
                 var component=MINI.deserialize(body,builder.build());
                 Text result=Text.Serialization.fromJson(GsonComponentSerializer.gson().serialize(component),app.server().getRegistryManager());
-                if(result!=null)return Text.literal(settings.get().messages.prefix).formatted(Formatting.AQUA).append(result.copy().formatted(error?Formatting.RED:Formatting.GRAY));
+                if(result!=null)return prefixed(result.copy(),error);
             }catch(RuntimeException e){ShirokaiEssentials.LOGGER.warn("Mensagem configurada inválida; usando texto literal: {}",e.getMessage());}
         }
-        return Text.literal(settings.get().messages.prefix).formatted(Formatting.AQUA).append(Text.literal(literal).formatted(error?Formatting.RED:Formatting.GRAY));
+        return prefixed(Text.literal(literal),error);
+    }
+    private Text prefixed(net.minecraft.text.MutableText body,boolean error){
+        String prefix=settings.get().messages.prefix;
+        switch(prefix.strip().toUpperCase(java.util.Locale.ROOT)){
+            case "✦ SHIROKAI", "SHIROKAI", "✦ ZORYKAI", "ZORYKAI" -> prefix=Settings.Messages.DEFAULT_PREFIX;
+            default -> {}
+        }
+        var message=Text.empty();
+        if(prefix.startsWith("✦ ")){
+            message.append(Text.literal("✦ ").formatted(Formatting.WHITE));
+            prefix=prefix.substring(2);
+        }
+        if(!prefix.isEmpty())message.append(Text.literal(prefix).formatted(Formatting.WHITE,Formatting.BOLD));
+        return message.append(body.formatted(error?Formatting.RED:Formatting.GRAY));
     }
     public int configuredLine(ServerCommandSource source,String template,Object... values){source.sendFeedback(()->render(template,false,values),false);return 1;}
     public int send(ServerCommandSource source,String key,Object... values){source.sendFeedback(()->text(key,values),false);return 1;}
